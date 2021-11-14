@@ -10,6 +10,7 @@ import { RecentTableComponent } from './dashboard-components/recent-table/recent
 import { RecentCommentsComponent } from './dashboard-components/recent-comments/recent-comments.component';
 
 import { ChatListingComponent } from './dashboard-components/chat-listing/chat-listing.component';
+import { ClassesComponent } from './dashboard-components/classes/classes.component';
 
 
 const routes: Routes = [
@@ -29,7 +30,7 @@ const routes: Routes = [
 @NgModule({
   imports: [FormsModule, CommonModule, RouterModule.forChild(routes), ChartsModule],
   declarations: [DashboardComponent, TotalVariablesComponent, YearlychartComponent, 
-    RecentTableComponent, RecentCommentsComponent, ChatListingComponent]
+    RecentTableComponent, RecentCommentsComponent, ChatListingComponent, ClassesComponent]
 })
 export class DashboardModule {
 

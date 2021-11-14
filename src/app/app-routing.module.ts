@@ -1,3 +1,5 @@
+import { SignupComponent } from './signup/signup.component';
+import { LoginComponent } from './login/login.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
@@ -16,9 +18,24 @@ export const Approutes: Routes = [
       {
         path: 'component',
         loadChildren: () => import('./component/component.module').then(m => m.ComponentsModule)
+      },
+      {
+        path: 'class',
+        loadChildren: () => import('./doubt-discussion/doubt-discussion.module').then(m => m.DoubtDiscussionModule)
       }
     ]
   },
+
+  {
+    path: 'login',
+    component: LoginComponent
+  },
+
+  {
+    path: 'signup',
+    component: SignupComponent
+  },
+
   {
     path: '**',
     redirectTo: '/dashboard'
