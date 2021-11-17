@@ -1,4 +1,6 @@
+import { FirebaseService } from './../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
+import { ThrowStmt } from '@angular/compiler';
 
 @Component({
   selector: 'app-login',
@@ -7,9 +9,19 @@ import { Component, OnInit } from '@angular/core';
 })
 export class LoginComponent implements OnInit {
 
-  constructor() { }
+  constructor(private fbs: FirebaseService ) {}
 
   ngOnInit(): void {
   }
+
+  login(email: any, password: any){
+    this.fbs.checkUser(email.value, password.value).then((res) => {
+      console.log(res)
+    }, (err) => {
+      console.log(err)
+    })
+  }
+
+
 
 }

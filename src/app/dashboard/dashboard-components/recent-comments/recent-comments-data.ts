@@ -9,7 +9,7 @@ export interface RecentComment {
 export const recentComments: RecentComment[] = [
     {
         id: 1,
-        Name: 'Sonu Nigam',
+        Name: 'Nikhil',
         Time: new Date(),
         Message: `Donec ac condimentum massa. Etiam pellentesque pretium lacus. Phasellus ultricies dictum suscipit.
         Aenean commodo dui pellentesque molestie feugiat`,
@@ -17,7 +17,7 @@ export const recentComments: RecentComment[] = [
     },
     {
         id: 2,
-        Name: 'Loe Caprio',
+        Name: 'Abhijeet',
         Time: new Date(),
         Message: `Donec ac condimentum massa. Etiam pellentesque pretium lacus. Phasellus ultricies dictum suscipit.
         Aenean commodo dui pellentesque molestie feugiat`,
@@ -25,7 +25,7 @@ export const recentComments: RecentComment[] = [
     },
     {
         id: 1,
-        Name: 'Forest Gump',
+        Name: 'Sneha',
         Time: new Date(),
         Message: `Donec ac condimentum massa. Etiam pellentesque pretium lacus. Phasellus ultricies dictum suscipit.
         Aenean commodo dui pellentesque molestie feugiat`,
