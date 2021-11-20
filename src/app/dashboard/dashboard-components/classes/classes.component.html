@@ -4,12 +4,12 @@
       <!-- Row -->
       <div class="row">
           <!-- column -->
-          <div class="col-lg-3 col-md-6">
+          <div *ngFor="let class of classes" class="col-lg-3 col-md-6">
               <!-- Card -->
               <div class="card">
                   <img class="card-img-top img-responsive" src="assets/images/big/img1.jpg" alt="Card image cap">
                   <div class="card-body">
-                      <h4 class="card-title">Computational Geometry</h4>
+                      <h4 class="card-title">{{class.data().class_name}}</h4>
                       <p class="card-text">Professor: AK Das</p>
                       <a href="#" class="btn btn-primary">Enter</a>
                   </div>
@@ -18,8 +18,8 @@
           </div>
           <!-- column -->
           <!-- column -->
-          <div class="col-lg-3 col-md-6">
-              <!-- Card -->
+          <!-- <div class="col-lg-3 col-md-6">
+
               <div class="card">
                   <img class="card-img-top img-responsive" src="assets/images/big/img2.jpg" alt="Card image cap">
                   <div class="card-body">
@@ -28,12 +28,12 @@
                       <a href="#" class="btn btn-primary">Enter</a>
                   </div>
               </div>
-              <!-- Card -->
-          </div>
+
+          </div> -->
           <!-- column -->
           <!-- column -->
-          <div class="col-lg-3 col-md-6">
-              <!-- Card -->
+          <!-- <div class="col-lg-3 col-md-6">
+
               <div class="card">
                   <img class="card-img-top img-responsive" src="assets/images/big/img3.jpg" alt="Card image cap">
                   <div class="card-body">
@@ -42,12 +42,12 @@
                       <a href="#" class="btn btn-primary">Enter</a>
                   </div>
               </div>
-              <!-- Card -->
-          </div>
+
+          </div> -->
           <!-- column -->
           <!-- column -->
-          <div class="col-lg-3 col-md-6 img-responsive">
-              <!-- Card -->
+          <!-- <div class="col-lg-3 col-md-6 img-responsive">
+
               <div class="card">
                   <img class="card-img-top img-responsive" src="assets/images/big/img4.jpg" alt="Card image cap">
                   <div class="card-body">
@@ -56,8 +56,8 @@
                       <a href="#" class="btn btn-primary">Enter</a>
                   </div>
               </div>
-              <!-- Card -->
-          </div>
+
+          </div> -->
           <!-- column -->
       </div>
       <!-- Row -->

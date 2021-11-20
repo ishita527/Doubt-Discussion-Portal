@@ -1,7 +1,10 @@
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FirebaseService } from './../../services/firebase.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router, NavigationEnd, ActivatedRoute, Data } from '@angular/router';
 import { filter, map, mergeMap } from 'rxjs/operators';
+import { ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { Observer } from 'rxjs';
 
 
@@ -13,10 +16,17 @@ import { Observer } from 'rxjs';
 })
 export class BreadcrumbComponent implements OnInit {
   pageInfo:Data=Object.create(null);
+  show: boolean = false;
+  role: number = 0;
+  userData: any;
+  user_id: string = '';
+  closeResult: string='';
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
-    private titleService: Title
+    private titleService: Title,
+    private fbs: FirebaseService,
+    private modalService: NgbModal
   ) {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -32,10 +42,47 @@ export class BreadcrumbComponent implements OnInit {
       .pipe(filter(route => route.outlet === 'primary'))
       .pipe(mergeMap(route => route.data))
       .subscribe((event:Data) => {
-        
+
         this.titleService.setTitle(event['title']);
         this.pageInfo = event;
       });
   }
-  ngOnInit() {}
+  ngOnInit() {
+
+   this.userData = localStorage.getItem('userCredential')
+   if(this.userData != null){
+       this.user_id = JSON.parse(this.userData).user.uid
+       this.fbs.getRole(this.user_id).then((res) =>{
+          //  let fields = res._document.data.value.mapValue.fields
+          let fields = res.data()
+          if(fields != undefined)
+                this.role = fields.role;
+       }, (err) => {
+          console.log(err)
+       })
+   }
+  }
+
+  open1(content1:string) {
+    this.modalService.open(content1, {ariaLabelledBy: 'modal-basic-title'}).result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+  }
+
+  private getDismissReason(reason: ModalDismissReasons): string {
+		if (reason === ModalDismissReasons.ESC) {
+			return 'by pressing ESC';
+		} else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+			return 'by clicking on a backdrop';
+		} else {
+			return  `with: ${reason}`;
+		}
+	}
+
+  createClassroom(classname: any){
+      this.modalService.dismissAll();
+       this.fbs.addClass(this.user_id, classname.value)
+  }
 }

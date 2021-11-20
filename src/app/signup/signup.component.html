@@ -43,17 +43,19 @@
           <p>Please enter your details to signup.</p>
         </div>
       </div>
-      <form class="login-form">
-        <input type="text" placeholder="first name" #firstName required>
-        <input type="text" placeholder="last name" #lastName required>
-        <input type="email" placeholder="email" #email required>
-        <input type="password" placeholder="password" #password required>
-        <input type="password" placeholder="re-enter your password" #repassword required/>
-        <select #role required>
+      <form [formGroup]="signup_form" class="login-form">
+        <input type="email" placeholder="email" required formControlName="email">
+        <div *ngIf="signup_form.get('email').invalid">error</div>
+        <input type="password" placeholder="password"  required formControlName="password">
+        <div *ngIf="signup_form.get('password').invalid">error</div>
+        <input type="password" placeholder="re-enter your password" required formControlName="repassword">
+        <div *ngIf="signup_form.get('repassword').invalid">error</div>
+        <select required formControlName="role">
           <option value=1>Teacher</option>
           <option value=0>Student</option>
         </select>
-        <button (click)="signup(firstName, lastName, email, password, repassword, role)">Sign up</button>
+        <div *ngIf="signup_form.get('role').invalid">error</div>
+        <button type="submit" [disabled]="signup_form.invalid" (click)= "signup()">Sign up</button>
         <p class="message">Already registered? <a [routerLink]= "['/login']">Login here</a></p>
       </form>
     </div>

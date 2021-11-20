@@ -6,11 +6,49 @@
         <div class="col-6 align-self-center">
             <h4 class="page-title font-14 text-uppercase font-medium mb-0">{{pageInfo?.title}}</h4>
         </div>
-        <div class="col-6 align-self-center d-flex justify-content-end">
-            <a href="https://www.wrappixel.com/templates/ample-admin-angular/" class="btn btn-danger">Upgrade to Pro</a>
+        <div *ngIf="role == 1" class="col-6 align-self-center d-flex justify-content-end">
+            <a class="btn btn-success" (click)="open1(content1)">Create a new class</a>
         </div>
     </div>
 </div>
+      <!--- ------------------
+        Modal with date picker (NgbdModalBasicComponent)
+        ---------------------->
+      <ng-template #content1 let-modal>
+        <div class="modal-header">
+          <h4 class="modal-title" id="modal-basic-title">Create a classroom</h4>
+          <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="form-group">
+              <label for="className">Class name</label>
+              <!-- <div class="input-group">
+                <input id="dateOfBirth" class="form-control" placeholder="yyyy-mm-dd" name="dp" ngbDatepicker #dp="ngbDatepicker">
+                <div class="input-group-append">
+                  <button class="btn btn-outline-secondary" (click)="dp.toggle()" type="button"><i class="fa fa-calendar"></i></button>
+                </div>
+              </div> -->
+              <input id="className" class="form-control" type="text" placeholder="Classroom name" #classname>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-dark" (click)="createClassroom(classname)">Create</button>
+        </div>
+      </ng-template>
+<!--
+      <button class="btn btn-lg btn-outline-primary" (click)="open1(content1)">Launch demo modal</button> -->
+
+
+      <div class="m-t-20">{{ closeResult }}</div>
+
+
+
+
+
 <!-- ============================================================== -->
 <!-- End Bread crumb and right sidebar toggle -->
 <!-- ============================================================== -->

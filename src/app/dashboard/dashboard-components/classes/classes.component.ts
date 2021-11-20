@@ -1,3 +1,4 @@
+import { FirebaseService } from './../../../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
@@ -7,9 +8,16 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ClassesComponent implements OnInit {
 
-  constructor() { }
+  classes: any = []
+
+  constructor(private fbs: FirebaseService) { }
 
   ngOnInit(): void {
+    this.fbs.getAllClasses().then((res) => {
+      this.classes = res.docs;
+    }, (err) => {
+      console.log(err);
+    })
   }
 
 }
