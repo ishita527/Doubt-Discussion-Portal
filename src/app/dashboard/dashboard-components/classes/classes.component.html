@@ -1,17 +1,17 @@
 <div class="row">
   <div class="col-12">
-      <h4 class="d-inline">Your classes</h4>
+      <h4 class="d-inline" style="margin-bottom: 10px !important;">Your classes</h4>
       <!-- Row -->
       <div class="row">
           <!-- column -->
           <div *ngFor="let class of classes" class="col-lg-3 col-md-6">
               <!-- Card -->
               <div class="card">
-                  <img class="card-img-top img-responsive" src="assets/images/big/img1.jpg" alt="Card image cap">
+                  <img class="card-img-top img-responsive" src="assets/images/img{{class.data().class_picture_id ? class.data().class_picture_id : 1}}.jpg" alt="Card image cap">
                   <div class="card-body">
                       <h4 class="card-title">{{class.data().class_name}}</h4>
                       <p class="card-text">Professor: AK Das</p>
-                      <a href="#" class="btn btn-primary">Enter</a>
+                      <a  class="btn btn-primary" style="border-radius: 4px !important;"(click)="enter(class.id)" style="color: white; cursor: pointer;">Enter</a>
                   </div>
               </div>
               <!-- Card -->

@@ -12,15 +12,18 @@ import { Observer } from 'rxjs';
 
 @Component({
   selector: 'app-breadcrumb',
-  templateUrl: './breadcrumb.component.html'
+  templateUrl: './breadcrumb.component.html',
+  styleUrls: ['./breadcrumb.component.scss']
+
 })
 export class BreadcrumbComponent implements OnInit {
   pageInfo:Data=Object.create(null);
   show: boolean = false;
-  role: number = 0;
+  role: any;
   userData: any;
   user_id: string = '';
   closeResult: string='';
+  class_picture_id = 1;
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
@@ -52,14 +55,19 @@ export class BreadcrumbComponent implements OnInit {
    this.userData = localStorage.getItem('userCredential')
    if(this.userData != null){
        this.user_id = JSON.parse(this.userData).user.uid
-       this.fbs.getRole(this.user_id).then((res) =>{
-          //  let fields = res._document.data.value.mapValue.fields
-          let fields = res.data()
-          if(fields != undefined)
-                this.role = fields.role;
-       }, (err) => {
-          console.log(err)
-       })
+      //  this.fbs.getRole(this.user_id).subscribe((res) =>{
+      //     //  let fields = res._document.data.value.mapValue.fields
+      //     let fields = res.docs
+      //     // if(fields != undefined)
+      //           // this.role = fields;
+      //  }, (err) => {
+      //     console.log(err)
+      //  })
+
+      this.fbs.getRole(this.user_id).get().subscribe((res) => {
+          this.role = res.data()
+          console.log(this.role)
+      })
    }
   }
 
@@ -83,6 +91,10 @@ export class BreadcrumbComponent implements OnInit {
 
   createClassroom(classname: any){
       this.modalService.dismissAll();
-       this.fbs.addClass(this.user_id, classname.value)
+       this.fbs.addClass(this.user_id, classname.value, this.class_picture_id)
+  }
+
+  selectClassPicture(id: number){
+    this.class_picture_id = id;
   }
 }

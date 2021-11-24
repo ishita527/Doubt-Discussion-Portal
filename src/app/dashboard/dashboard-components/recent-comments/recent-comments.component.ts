@@ -8,7 +8,7 @@ import { RecentComment, recentComments } from './recent-comments-data';
 })
 export class RecentCommentsComponent implements OnInit {
 
-  recentComm: RecentComment[];
+  recentComm: any = [];
 
   constructor() {
     this.recentComm = recentComments;

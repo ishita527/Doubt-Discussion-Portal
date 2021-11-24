@@ -33,7 +33,7 @@
             <img src="assets/images/users/1.jpg" alt="user" class="rounded-circle" width="31">
         </a>
         <div class="dropdown-menu user-dd" ngbDropdownMenu>
-            <a class="dropdown-item" href="javascript:void(0)">
+            <a class="dropdown-item" (click)="open(myProfile)">
                 <i class="ti-user m-r-5 m-l-5"></i> My Profile</a>
             <a class="dropdown-item" href="javascript:void(0)">
                 <i class="ti-wallet m-r-5 m-l-5"></i> My Balance</a>
@@ -43,7 +43,7 @@
             <a class="dropdown-item" href="javascript:void(0)">
                 <i class="ti-settings m-r-5 m-l-5"></i> Account Setting</a>
             <div class="dropdown-divider"></div>
-            <a class="dropdown-item" href="javascript:void(0)">
+            <a class="dropdown-item" href="javascript:void(0)" (click)="logout()">
                 <i class="fa fa-power-off m-r-5 m-l-5"></i> Logout</a>
             <div class="dropdown-divider"></div>
             <div class="p-l-30 p-10">
@@ -55,3 +55,29 @@
     <!-- User profile and search -->
     <!-- ============================================================== -->
 </ul>
+
+<ng-template #myProfile let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Profile Details</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <form>
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <!-- <div class="input-group">
+          <input id="dateOfBirth" class="form-control" placeholder="yyyy-mm-dd" name="dp" ngbDatepicker #dp="ngbDatepicker">
+          <div class="input-group-append">
+            <button class="btn btn-outline-secondary" (click)="dp.toggle()" type="button"><i class="fa fa-calendar"></i></button>
+          </div>
+        </div> -->
+        <input id="fullName" class="form-control" type="text" placeholder="Full Name" #fullname>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" [disabled]="!fullname.value" class="btn btn-outline-dark" (click)="updateProfile(fullname)">Update</button>
+  </div>
+</ng-template>

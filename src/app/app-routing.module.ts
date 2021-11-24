@@ -4,6 +4,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
 import { FullComponent } from './layouts/full/full.component';
+import { AuthService } from './services/auth.service';
 
 export const Approutes: Routes = [
   {
@@ -13,15 +14,18 @@ export const Approutes: Routes = [
       { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
       {
         path: 'dashboard',
-        loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule)
+        loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
+        canActivate: [AuthService]
       },
       {
         path: 'component',
-        loadChildren: () => import('./component/component.module').then(m => m.ComponentsModule)
+        loadChildren: () => import('./component/component.module').then(m => m.ComponentsModule),
+        canActivate: [AuthService]
       },
       {
         path: 'class',
-        loadChildren: () => import('./doubt-discussion/doubt-discussion.module').then(m => m.DoubtDiscussionModule)
+        loadChildren: () => import('./doubt-discussion/doubt-discussion.module').then(m => m.DoubtDiscussionModule),
+        canActivate: [AuthService]
       }
     ]
   },
@@ -38,6 +42,6 @@ export const Approutes: Routes = [
 
   {
     path: '**',
-    redirectTo: '/dashboard'
+    redirectTo: '/login'
   }
 ];

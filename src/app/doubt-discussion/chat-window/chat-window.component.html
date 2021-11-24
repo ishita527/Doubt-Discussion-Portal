@@ -1,0 +1,7 @@
+<p>{{doubt.content ? doubt.content: ''}}</p>
+<input type="text" #textData>
+<button (click)="reply(textData, 2)">reply</button>
+
+<h3> Replies</h3>
+<p *ngFor="let reply of replies">{{reply.data().indetation_level}} {{reply.data().content}}</p>
+

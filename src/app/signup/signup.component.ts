@@ -39,15 +39,18 @@ export class SignupComponent implements OnInit {
    console.log(data);
 
    this.fbs.addUser(data).then((userCredential) => {
-       const user = userCredential.user
+       let user = userCredential.user;
+       if(user != null){
        this.fbs.addUserRole(user.uid, this.signup_form.get('role').value).then(() =>{
-         console.log('success')
+         console.log('success');
        }, () => {
-         console.log('error')
+         console.log('error');
        })
-       console.log(user);
-    }).catch((error) =>{
-      console.log(error);
-    });
-   }
+      }
+    })
+
 }
+
+}
+
+

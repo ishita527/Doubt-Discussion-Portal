@@ -6,8 +6,8 @@
         <div class="col-6 align-self-center">
             <h4 class="page-title font-14 text-uppercase font-medium mb-0">{{pageInfo?.title}}</h4>
         </div>
-        <div *ngIf="role == 1" class="col-6 align-self-center d-flex justify-content-end">
-            <a class="btn btn-success" (click)="open1(content1)">Create a new class</a>
+        <div *ngIf="role.role == 1" class="col-6 align-self-center d-flex justify-content-end">
+            <a class="btn" style="background-color:#4cadce !important; color: white; border-radius: 4px;" (click)="open1(content1)">Create a new class</a>
         </div>
     </div>
 </div>
@@ -32,18 +32,29 @@
                 </div>
               </div> -->
               <input id="className" class="form-control" type="text" placeholder="Classroom name" #classname>
+              <br>
+              <p>Select a classroom logo</p>
+              <div>
+                <div style="display: inline-block;"><img src="assets\images\img1.jpg" (click)="selectClassPicture(1)"></div>
+                <div style="display: inline-block;"><img src="assets\images\img2.jpg" (click)= "selectClassPicture(2)"></div>
+                <div style="display: inline-block;"><img src="assets\images\img3.jpg" (click)= "selectClassPicture(3)"></div>
+                <div style="display: inline-block;"><img src="assets\images\img4.jpg" (click)= "selectClassPicture(4)"></div>
+                <div style="display: inline-block;"><img src="assets\images\img5.jpg" (click)= "selectClassPicture(5)"></div>
+                <div style="display: inline-block;"><img src="assets\images\img6.jpg" (click)= "selectClassPicture(6)"></div>
+                <div style="display: inline-block;"><img src="assets\images\img7.jpg" (click)= "selectClassPicture(7)"></div>
+              </div>
             </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-dark" (click)="createClassroom(classname)">Create</button>
+          <button type="button" [disabled]="!classname.value" class="btn btn-outline-dark" (click)="createClassroom(classname)">Create</button>
         </div>
       </ng-template>
 <!--
       <button class="btn btn-lg btn-outline-primary" (click)="open1(content1)">Launch demo modal</button> -->
 
 
-      <div class="m-t-20">{{ closeResult }}</div>
+      <!-- <div class="m-t-20">{{ closeResult }}</div> -->
 
 
 
