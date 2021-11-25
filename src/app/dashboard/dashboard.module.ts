@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Routes, RouterModule } from '@angular/router';
 import { ChartsModule } from 'ng2-charts';
 import { DashboardComponent } from './dashboard.component';
-import { RecentCommentsComponent } from './dashboard-components/recent-comments/recent-comments.component';
 import { ClassesComponent } from './dashboard-components/classes/classes.component';
 
 
@@ -25,7 +24,7 @@ const routes: Routes = [
 @NgModule({
   imports: [FormsModule, CommonModule, RouterModule.forChild(routes), ChartsModule],
   declarations: [DashboardComponent,
-   RecentCommentsComponent,  ClassesComponent]
+    ClassesComponent]
 })
 export class DashboardModule {
 
