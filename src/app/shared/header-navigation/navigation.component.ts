@@ -5,6 +5,7 @@ import { firebaseConfig } from './../../../environments/environment';
 import { Component, EventEmitter, Output } from '@angular/core';
 import { ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { ThrowStmt } from '@angular/compiler';
+import Swal from 'sweetalert2';
 //declare var $: any;
 
 @Component({
@@ -28,7 +29,8 @@ export class NavigationComponent {
 
     this.fbs.getUserName(this.user_id).subscribe((res) => {
       let data: any = res.data();
-      this.fullName = data.displayName;
+      this.fullName = data?.displayName ? data.displayName : '' ;
+      console.log(this.fullName)
     }, (err) => {
       console.log(err)
       this.fullName = ''

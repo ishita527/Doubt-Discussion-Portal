@@ -91,8 +91,8 @@ export class FirebaseService {
     ).get()
    }
 
-   getAllReplies(grandparent_id: string, indentation_level: number){
-       return this.firestore.collection('doubts', ref => ref.where('grandparent_id', '==', grandparent_id).where('indentation_level', '==', indentation_level).orderBy('time', 'desc')).get()
+   getAllReplies(parent_id: string){
+       return this.firestore.collection('doubts', ref => ref.where('parent_id', '==', parent_id).orderBy('time', 'desc')).get()
    }
 
    getUserName(uid: string){
@@ -114,7 +114,7 @@ export class FirebaseService {
 
         this.firestore.collection('userRole').doc(uid).update(data).then((res) => {
           console.log('success')
-        }, (err) => console.log('err'))
+        }, (err) => console.log(err))
 
     }
 

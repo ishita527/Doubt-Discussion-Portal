@@ -1,11 +1,12 @@
 import { Title } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FirebaseService } from './../../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
 import { ThrowStmt } from '@angular/compiler';
 import { ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
-import { ToastService } from 'src/app/services/toast.service';
+import Swal from 'sweetalert2';
+
 // import { AnyTxtRecord } from 'dns';
 
 @Component({
@@ -17,8 +18,7 @@ export class ChatWindowComponent implements OnInit {
 
   constructor(private fbs: FirebaseService,
               private route: ActivatedRoute,
-                private modalService: NgbModal,
-                 private toastService: ToastService) { }
+                private modalService: NgbModal, private router: Router) { }
   class_id: string | null = '';
   doubt_id: any;
   // doubt: any = {};
@@ -37,7 +37,12 @@ export class ChatWindowComponent implements OnInit {
     upvotes: [],
     title: [],
     time: '',
-    replies: 0
+    replies: 0,
+    closed: false,
+    indentation_level: 0,
+    uid: '',
+    grandparent_id: '',
+    parent_id: '',
   }
 
 
@@ -53,27 +58,34 @@ export class ChatWindowComponent implements OnInit {
         this.user_id = JSON.parse(this.userData).user.uid
     this.fbs.getUserName(this.user_id).subscribe((res) => {
       let data: any = res.data();
-      this.user_name = data.displayName
+      this.user_name = data?.displayName
     })
     this.getAllReplies();
   }
 
 
   sendReply(){
+    if(this.reply == ''){
+      Swal.fire('Blank reply');
+      return;
+    }
        var data = {
          class_id: this.class_id,
          content: this.reply,
          time: new Date(),
-         indentation_level: this.parentMessage.data().indentation_level + 1,
-         grandparent_id: this.parentMessage.data().grandparent_id ? this.parentMessage.data().grandparent_id : this.parentMessage.id,
+         indentation_level: this.parentMessage.indentation_level + 1,
+         grandparent_id: this.parentMessage.grandparent_id ? this.parentMessage.grandparent_id : this.parentMessage.id,
          parent_id: this.parentMessage.id,
          uid: this.user_id,
          user_name: this.user_name,
          replies: 0
        }
 
+       console.log(data);
+
        this.fbs.sendADoubt(data).then((res) => {
-          this.fbs.updateReplyCount(this.parentMessage.id, this.parentMessage.data().replies)
+          Swal.fire('Replied successfully!')
+          this.fbs.updateReplyCount(this.parentMessage.id, this.parentMessage.replies)
        }, (err) => {
           console.log(err);
        })
@@ -82,22 +94,17 @@ export class ChatWindowComponent implements OnInit {
 
     getDoubtById(doubt_id: string){
       this.fbs.getDoubtById(doubt_id).subscribe((res) => {
-          let data:any = res.data()
-          this.doubt.id = res.id
-          this.doubt.user_name = data.user_name ? data.user_name : 'Anonymous'
-          this.doubt.content = data.content
-          this.doubt.title =  data.title
-          this.doubt.upvotes = data.upvotes
-          this.doubt.replies = data.replies
-          this.doubt.time = data.time
+          let data: any = res.data()
+          this.doubt = data;
+          this.doubt.id = res.id;
           // console.log(this.doubt)
       })
     }
 
     getAllReplies(){
-      this.fbs.getAllReplies(this.doubt_id, this.indentation_level + 1).subscribe((res) => {
+      this.fbs.getAllReplies(this.doubt_id).subscribe((res) => {
         this.replies = res.docs
-        console.log(res.docs)
+        console.log(res)
       })
     }
 
@@ -107,7 +114,7 @@ export class ChatWindowComponent implements OnInit {
       }
       this.fbs.getUserName(uid).subscribe((res) => {
         let data: any = res.data();
-        return data.displayName ? data.displayName: 'Anonymous';
+        return data?.displayName ? data.displayName: 'Anonymous';
       })
     }
 
@@ -117,10 +124,14 @@ export class ChatWindowComponent implements OnInit {
     return (new Date(time?.seconds * 1000)).toString().substring(4,15)
   }
 
-  upvote(doubt: any){
-    console.log('upvote clicked')
+  upvote(doubt: any, id: any){
+    // console.log('upvote clicked')
     // console.log(doubt.upvotes.length)
-   let l = doubt.upvotes.length
+   console.log(doubt)
+   let l = doubt.upvotes?.length ?  doubt.upvotes?.length : 0;
+   if(l == 0){
+     doubt["upvotes"] = [];
+   }
    let flag = true;
    for(let i = 0; i < l; i++){
      if(doubt.upvotes[i] == this.user_id){
@@ -133,26 +144,34 @@ export class ChatWindowComponent implements OnInit {
 
    if(flag){
       doubt.upvotes.push(this.user_id)
-
       let data = {
         upvotes: doubt.upvotes,
       }
       // console.log(data);
 
-    this.fbs.upvote(this.doubt.id, data).then((res) => {
+    this.fbs.upvote(id, data).then((res) => {
       console.log(res);
-      this.showSuccess('Upvoted!')
+      Swal.fire('Upvoted!');
     }, (err) => console.log(err))
    }
 
    else{
     //  this.showDanger(danger)
-    console.log('Already upvoted')
+    Swal.fire('Already upvoted once!');
    }
   }
 
   open(content1:string) {
     this.parentMessage = this.doubt;
+    this.modalService.open(content1, {ariaLabelledBy: 'modal-basic-title'}).result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;}, (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      });
+  }
+
+  open1(content1: string, reply: any){
+    this.parentMessage = reply.data();
+    this.parentMessage["id"] = reply.id;
     this.modalService.open(content1, {ariaLabelledBy: 'modal-basic-title'}).result.then((result) => {
       this.closeResult = `Closed with: ${result}`;}, (reason) => {
         this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
@@ -168,28 +187,17 @@ export class ChatWindowComponent implements OnInit {
 		} else {
 			return  `with: ${reason}`;
 		}
+
+
 	}
 
-  get doubtUpvotes(){
-    if(this.doubt){
-      if(this.doubt.data()){
-        return this.doubt.data().upvotes?.length ? this.doubt.data().upvotes.length : 0;
-    }}
-
-    else {
-      return 0;
-    }
+  seeReplies(id: string){
+    this.router.navigate(["class/chat", this.class_id, id]).then(() => {
+      window.location.reload();
+    })
   }
 
 
-  showSuccess(msg: string) {
-    this.toastService.show(msg, { classname: 'bg-success text-light', delay: 10000 });
-   }
-
-
-   showDanger(dangerTpl:string) {
-    this.toastService.show(dangerTpl, { classname: 'bg-danger text-light', delay: 15000 });
-  }
 
 }
 

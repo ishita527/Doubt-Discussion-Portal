@@ -1,5 +1,4 @@
-import { ToastService } from './../component/toast/toast.service';
-import { ToastComponent } from './../component/toast/toast.component';
+
 import { FirebaseService } from './../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
@@ -16,7 +15,7 @@ export class SignupComponent implements OnInit {
 
   signup_form: any;
 
-  constructor(private fbs: FirebaseService, private toastr: ToastService) { }
+  constructor(private fbs: FirebaseService) { }
 
   ngOnInit(): void {
     this.signup_form = new FormGroup({

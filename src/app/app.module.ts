@@ -1,4 +1,5 @@
-import { ToastComponent } from './component/toast/toast.component';
+
+
 import { firebaseConfig } from './../environments/environment';
 
 // import * as $ from 'jquery';
@@ -38,6 +39,7 @@ import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { AngularFireModule } from '@angular/fire/compat';
 
 
+
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
   wheelSpeed: 1,
@@ -68,7 +70,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     AngularFireModule.initializeApp(firebaseConfig),
     AngularFireAnalyticsModule,
     AngularFirestoreModule,
-    RouterModule.forRoot(Approutes, { useHash: false, relativeLinkResolution: 'legacy' })
+    RouterModule.forRoot(Approutes, { useHash: false, relativeLinkResolution: 'legacy' }),
   ],
   providers: [
     {

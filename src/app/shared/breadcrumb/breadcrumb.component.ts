@@ -6,6 +6,7 @@ import { Router, NavigationEnd, ActivatedRoute, Data } from '@angular/router';
 import { filter, map, mergeMap } from 'rxjs/operators';
 import { ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { Observer } from 'rxjs';
+import Swal from 'sweetalert2';
 
 
 
@@ -19,7 +20,7 @@ import { Observer } from 'rxjs';
 export class BreadcrumbComponent implements OnInit {
   pageInfo:Data=Object.create(null);
   show: boolean = false;
-  role: any = '';
+  role: number = 0;
   userData: any;
   user_id: string = '';
   closeResult: string='';
@@ -65,7 +66,8 @@ export class BreadcrumbComponent implements OnInit {
       //  })
 
       this.fbs.getRole(this.user_id).get().subscribe((res) => {
-          this.role = res.data()
+          let data: any = res.data()
+          this.role = data?.role;
           console.log(this.role)
       })
    }
@@ -91,7 +93,11 @@ export class BreadcrumbComponent implements OnInit {
 
   createClassroom(classname: any){
       this.modalService.dismissAll();
-       this.fbs.addClass(this.user_id, classname.value, this.class_picture_id)
+       this.fbs.addClass(this.user_id, classname.value, this.class_picture_id).then((res) => {
+         Swal.fire('Classroom created')
+       }, (err) => {
+         Swal.fire('Classroom cant be created!')
+       })
   }
 
   selectClassPicture(id: number){

@@ -1,3 +1,4 @@
+
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MainViewComponent } from './main-view/main-view.component';
@@ -7,12 +8,13 @@ import { PostADoubtComponent } from './post-a-doubt/post-a-doubt.component';
 import { FormsModule } from '@angular/forms';
 
 
+
 const routes: Routes = [
   {
     path: '',
     children: [
       {
-        path: 'chat/:class_id/:doubt_id/:indentation_level',
+        path: 'chat/:class_id/:doubt_id',
         component: ChatWindowComponent,
       },
 
