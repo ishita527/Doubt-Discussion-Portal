@@ -46,19 +46,27 @@ export class ChatWindowComponent implements OnInit {
 
 
   ngOnInit(): void {
-    console.log(this.doubt.upvotes.length)
     this.class_id = this.route.snapshot.paramMap.get('class_id');
-    this.doubt_id = this.route.snapshot.paramMap.get('doubt_id') ? this.route.snapshot.paramMap.get('doubt_id') : null;
-    this.getDoubtById(this.doubt_id);
-    this.getAllReplies();
     this.userData = localStorage.getItem('userCredential')
     if(this.userData != null)
         this.user_id = JSON.parse(this.userData).user.uid
-    this.fbs.getUserName(this.user_id).subscribe((res) => {
-      let data: any = res.data();
-      this.user_name = data?.displayName
+      this.fbs.getUserName(this.user_id).subscribe((res) => {
+          let data: any = res.data();
+          this.user_name = data?.displayName
+      })
+
+    this.route.queryParams.subscribe((res) => {
+      this.doubt_id = res.doubt_id ? res.doubt_id : ''
+      this.getDoubtById(this.doubt_id);
+      this.getAllReplies();
+
+
+        this.getAllReplies();
     })
-    this.getAllReplies();
+    // this.doubt_id = this.route.snapshot.paramMap.get('doubt_id') ? this.route.snapshot.paramMap.get('doubt_id') : null;
+
+
+
   }
 
 
@@ -201,9 +209,7 @@ export class ChatWindowComponent implements OnInit {
 	}
 
   seeReplies(id: string){
-    this.router.navigate(["class/chat", this.class_id, id]).then(() => {
-      window.location.reload();
-    })
+    this.router.navigate(["class/chat", this.class_id], {queryParams: {doubt_id: id}})
   }
 
 

@@ -77,7 +77,7 @@ export class MainViewComponent implements OnInit {
 
   view(doubt_id: string){
     console.log(doubt_id)
-    this.router.navigate(["/class/chat", this.class_id, doubt_id])
+    this.router.navigate(["/class/chat", this.class_id], {queryParams: {doubt_id: doubt_id}})
   }
 
   post(){

@@ -14,7 +14,7 @@ const routes: Routes = [
     path: '',
     children: [
       {
-        path: 'chat/:class_id/:doubt_id',
+        path: 'chat/:class_id',
         component: ChatWindowComponent,
       },
 
