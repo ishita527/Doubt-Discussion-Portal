@@ -93,7 +93,18 @@ export class ChatWindowComponent implements OnInit {
     getDoubtById(doubt_id: string){
       this.fbs.getDoubtById(doubt_id).subscribe((res) => {
           let data: any = res.data()
-          this.doubt = data;
+          //populating the fields
+          this.doubt.content = data.content ? data.content : '',
+          this.doubt.user_name = data.username ? data.username : 'Anonymous',
+          this.doubt.upvotes = data.upvotes? data.upvotes : []
+          this.doubt.title =  data.title? data.title: 'No title'
+          this.doubt.time = data.time ? data.time: ''
+          this.doubt.replies = data.replies? data.replies : 0
+          this.doubt.closed = data.closed ? data.closed: true,
+          this.doubt.indentation_level = data.indentation_level ? data.indentation_level : 0,
+          this.doubt.uid =  data.uid ? data.uid : '',
+          this.doubt.grandparent_id = data.grandparent_id ? data.grandparent_id : '',
+          this.doubt.parent_id = data.parent_id ? data.parent_id : ''
           this.doubt.id = res.id;
           // console.log(this.doubt)
       })
