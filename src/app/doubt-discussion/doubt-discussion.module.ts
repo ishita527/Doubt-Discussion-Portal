@@ -6,6 +6,7 @@ import { ChatWindowComponent } from './chat-window/chat-window.component';
 import { PostADoubtComponent } from './post-a-doubt/post-a-doubt.component';
 import { FormsModule } from '@angular/forms';
 
+
 const routes: Routes = [
   {
     path: '',
@@ -33,7 +34,8 @@ const routes: Routes = [
   declarations: [
     MainViewComponent,
     ChatWindowComponent,
-    PostADoubtComponent
+    PostADoubtComponent,
+
   ],
   imports: [
     CommonModule, RouterModule.forChild(routes), FormsModule

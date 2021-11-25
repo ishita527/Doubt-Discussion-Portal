@@ -4,12 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Routes, RouterModule } from '@angular/router';
 import { ChartsModule } from 'ng2-charts';
 import { DashboardComponent } from './dashboard.component';
-import { TotalVariablesComponent } from './dashboard-components/total-variables/total-variables.component';
-import { YearlychartComponent } from './dashboard-components/yearlychart/yearlychart.component';
-import { RecentTableComponent } from './dashboard-components/recent-table/recent-table.component';
 import { RecentCommentsComponent } from './dashboard-components/recent-comments/recent-comments.component';
-
-import { ChatListingComponent } from './dashboard-components/chat-listing/chat-listing.component';
 import { ClassesComponent } from './dashboard-components/classes/classes.component';
 
 
@@ -29,8 +24,8 @@ const routes: Routes = [
 
 @NgModule({
   imports: [FormsModule, CommonModule, RouterModule.forChild(routes), ChartsModule],
-  declarations: [DashboardComponent, TotalVariablesComponent, YearlychartComponent, 
-    RecentTableComponent, RecentCommentsComponent, ChatListingComponent, ClassesComponent]
+  declarations: [DashboardComponent,
+   RecentCommentsComponent,  ClassesComponent]
 })
 export class DashboardModule {
 

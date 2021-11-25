@@ -5,6 +5,7 @@ import { FirebaseService } from './../../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
 import { ThrowStmt } from '@angular/compiler';
 import { ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { ToastService } from 'src/app/services/toast.service';
 // import { AnyTxtRecord } from 'dns';
 
 @Component({
@@ -14,7 +15,10 @@ import { ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 })
 export class ChatWindowComponent implements OnInit {
 
-  constructor(private fbs: FirebaseService, private route: ActivatedRoute,  private modalService: NgbModal) { }
+  constructor(private fbs: FirebaseService,
+              private route: ActivatedRoute,
+                private modalService: NgbModal,
+                 private toastService: ToastService) { }
   class_id: string | null = '';
   doubt_id: any;
   // doubt: any = {};
@@ -137,12 +141,13 @@ export class ChatWindowComponent implements OnInit {
 
     this.fbs.upvote(this.doubt.id, data).then((res) => {
       console.log(res);
-      console.log('upvoted');
+      this.showSuccess('Upvoted!')
     }, (err) => console.log(err))
    }
 
    else{
-     console.log('Already upvoted!');
+    //  this.showDanger(danger)
+    console.log('Already upvoted')
    }
   }
 
@@ -175,5 +180,16 @@ export class ChatWindowComponent implements OnInit {
       return 0;
     }
   }
+
+
+  showSuccess(msg: string) {
+    this.toastService.show(msg, { classname: 'bg-success text-light', delay: 10000 });
+   }
+
+
+   showDanger(dangerTpl:string) {
+    this.toastService.show(dangerTpl, { classname: 'bg-danger text-light', delay: 15000 });
+  }
+
 }
 
