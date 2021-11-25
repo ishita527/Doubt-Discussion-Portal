@@ -10,7 +10,7 @@
       <form class="login-form form-group">
         <input class="form-control" type="text" name="className" readonly [(ngModel)]="class_name">
         <input class="form-control" id="fullName" name="fullName" type="text"  [(ngModel)]="fullName" readonly>
-        <input style="display: inline-block !important" class="form-control" name="title" type="text" placeholder="Title" [(ngModel)]="title">
+        <input style="display: inline-block !important; background-color: white; border: 1px solid #8080803b" class="form-control" name="title" type="text" placeholder="Title" [(ngModel)]="title">
         <textarea class="form-control" name="details" placeholder="Details" [(ngModel)]="details"></textarea>
         <br>
         <button (click)="post()">Post</button>

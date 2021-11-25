@@ -29,7 +29,6 @@ export class ChatWindowComponent implements OnInit {
   reply: any = '';
   user_name: any = ''
   closeResult: any;
-  indentation_level: any;
   doubt : any = {
     id: '',
     user_name: 'Anonymous',
@@ -47,10 +46,9 @@ export class ChatWindowComponent implements OnInit {
 
 
   ngOnInit(): void {
+    console.log(this.doubt.upvotes.length)
     this.class_id = this.route.snapshot.paramMap.get('class_id');
     this.doubt_id = this.route.snapshot.paramMap.get('doubt_id') ? this.route.snapshot.paramMap.get('doubt_id') : null;
-    this.indentation_level = this.route.snapshot.paramMap.get('indetation_level');
-
     this.getDoubtById(this.doubt_id);
     this.getAllReplies();
     this.userData = localStorage.getItem('userCredential')

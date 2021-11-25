@@ -1,17 +1,18 @@
 <div class="row">
-  <a (click)="post()" class="post-a-doubt">Post a doubt</a>
+  <a (click)="post()" id ="post" class="post-a-doubt">Post a doubt</a>
 </div>
 <div class="row">
   <div class="col-12">
       <!-- Card -->
       <div class="card" *ngFor="let doubt of doubts">
           <div class="card-header" style="font-size: 20px;">
-             {{doubt.data().title ? doubt.data().title : 'No title'}}&nbsp;&nbsp;&nbsp;{{changeTimeFormat(doubt.data().time)}}
+             {{doubt.data().title ? doubt.data().title : 'No title'}}
           </div>
           <div class="card-body">
               <!-- <h4 class="card-title">Special title treatment</h4> -->
-              <p class="card-text">{{doubt.data().content}}</p>
-              <a class="btn btn-primary" style="color: white;" (click)="view(doubt.id)">View</a>
+              <p class="card-text" style="font-size: 18px;">{{doubt.data().content}}</p>
+              <p >{{changeTimeFormat(doubt.data().time)}}</p>
+              <a class="btn btn-primary" style="color: white; cursor: pointer !important;" (click)="view(doubt.id)">View</a>
           </div>
       </div>
       <!-- Card -->
