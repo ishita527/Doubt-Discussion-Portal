@@ -15,7 +15,7 @@ export class MainViewComponent implements OnInit {
   constructor(private fbs: FirebaseService, private route: ActivatedRoute, private router: Router) { }
   class_id: string | null = '';
   doubts: any = []
-  uid: string | null = '';
+  uid: any = '';
 
   ngOnInit(): void {
     this.class_id = this.route.snapshot.paramMap.get('class_id');
@@ -77,7 +77,21 @@ export class MainViewComponent implements OnInit {
 
   view(doubt_id: string){
     console.log(doubt_id)
-    this.router.navigate(["/class/chat", this.class_id, doubt_id])
+    this.router.navigate(["/class/chat", this.class_id, doubt_id, 0])
   }
 
+  post(){
+    this.fbs.getUserName(this.uid).subscribe((res) => {
+      let data: any = res.data();
+      if(!data.displayName){
+        console.log('Please update your profile first!')
+        return;
+      }
+
+      else{
+        this.router.navigate(["/class/post-a-doubt", this.class_id])
+      }
+    })
+
+  }
 }

@@ -1,9 +1,12 @@
 <div class="row">
+  <a (click)="post()" class="post-a-doubt">Post a doubt</a>
+</div>
+<div class="row">
   <div class="col-12">
       <!-- Card -->
       <div class="card" *ngFor="let doubt of doubts">
-          <div class="card-header">
-              {{changeTimeFormat(doubt.data().time)}}
+          <div class="card-header" style="font-size: 20px;">
+             {{doubt.data().title ? doubt.data().title : 'No title'}}&nbsp;&nbsp;&nbsp;{{changeTimeFormat(doubt.data().time)}}
           </div>
           <div class="card-body">
               <!-- <h4 class="card-title">Special title treatment</h4> -->

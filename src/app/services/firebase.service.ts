@@ -95,19 +95,10 @@ export class FirebaseService {
        return this.firestore.collection('doubts', ref => ref.where('grandparent_id', '==', grandparent_id).where('indentation_level', '==', indentation_level).orderBy('time', 'desc')).get()
    }
 
-  //  getRecentActivity(){
-  //    return getDocs()
-  //  }
+   getUserName(uid: string){
+      return this.firestore.collection('userRole').doc(uid).get();
+   }
 
-
-
-  //  getUserUid(userCredential: any){
-  //    return getAdditionalUserInfo(userCredential)
-  //  }
-
-    // getDate(time: Timestamp){
-    //   return Timestamp.toDate(time)
-    // }
 
     updateProfile(displayName: string, uid: string){
         this.auth.currentUser.then(res => {
@@ -130,8 +121,20 @@ export class FirebaseService {
     getDoubtById(doubt_id: string){
       return this.firestore.collection('doubts').doc(doubt_id).get();
     }
-  }
 
-    // getUser(){
-    // }
+    getClassName(class_id: any){
+      return this.firestore.collection('classes').doc(class_id).get();
+    }
+
+   upvote(doubt_id: any, data: any){
+     return this.firestore.collection('doubts').doc(doubt_id).update(data)
+   }
+
+   updateReplyCount(doubt_id: any, replies: number){
+     let data = {
+       replies: replies + 1
+     }
+     return this.firestore.collection('doubts').doc(doubt_id).update(data)
+   }
+  }
 

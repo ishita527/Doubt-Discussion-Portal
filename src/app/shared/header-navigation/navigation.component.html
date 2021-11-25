@@ -73,11 +73,11 @@
             <button class="btn btn-outline-secondary" (click)="dp.toggle()" type="button"><i class="fa fa-calendar"></i></button>
           </div>
         </div> -->
-        <input id="fullName" class="form-control" type="text" placeholder="Full Name" #fullname>
+        <input id="fullName" name="fullName" [(ngModel)]="fullName" class="form-control" type="text" placeholder="Full Name">
       </div>
     </form>
   </div>
   <div class="modal-footer">
-    <button type="button" [disabled]="!fullname.value" class="btn btn-outline-dark" (click)="updateProfile(fullname)">Update</button>
+    <button type="button" class="btn btn-outline-dark" (click)="updateProfile()">Update</button>
   </div>
 </ng-template>

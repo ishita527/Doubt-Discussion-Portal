@@ -19,7 +19,7 @@ import { Observer } from 'rxjs';
 export class BreadcrumbComponent implements OnInit {
   pageInfo:Data=Object.create(null);
   show: boolean = false;
-  role: any;
+  role: any = '';
   userData: any;
   user_id: string = '';
   closeResult: string='';

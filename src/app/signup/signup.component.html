@@ -45,16 +45,16 @@
       </div>
       <form [formGroup]="signup_form" class="login-form">
         <input type="email" placeholder="email" required formControlName="email">
-        <div *ngIf="signup_form.get('email').invalid">error</div>
+        <!-- <div *ngIf="signup_form.get('email').invalid">error</div> -->
         <input type="password" placeholder="password"  required formControlName="password">
-        <div *ngIf="signup_form.get('password').invalid">error</div>
+        <!-- <div *ngIf="signup_form.get('password').invalid">error</div> -->
         <input type="password" placeholder="re-enter your password" required formControlName="repassword">
-        <div *ngIf="signup_form.get('repassword').invalid">error</div>
+        <!-- <div *ngIf="signup_form.get('repassword').invalid">error</div> -->
         <select required formControlName="role">
           <option value=1>Teacher</option>
           <option value=0>Student</option>
         </select>
-        <div *ngIf="signup_form.get('role').invalid">error</div>
+        <!-- <div *ngIf="signup_form.get('role').invalid">error</div> -->
         <button type="submit" [disabled]="signup_form.invalid" (click)= "signup()">Sign up</button>
         <p class="message">Already registered? <a [routerLink]= "['/login']">Login here</a></p>
       </form>

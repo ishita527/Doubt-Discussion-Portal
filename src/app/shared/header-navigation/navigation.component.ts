@@ -17,8 +17,25 @@ export class NavigationComponent {
   closeResult: string='';
   public showSearch = false;
   user_id: string = '';
+  fullName: string = ''
 
   constructor(private fbs: FirebaseService, private router: Router, private modalService: NgbModal) {}
+  ngOnInit(){
+    let userData = localStorage.getItem('userCredential')
+    if(userData != null){
+        this.user_id = JSON.parse(userData).user.uid
+    }
+
+    this.fbs.getUserName(this.user_id).subscribe((res) => {
+      let data: any = res.data();
+      this.fullName = data.displayName;
+    }, (err) => {
+      console.log(err)
+      this.fullName = ''
+    })
+
+
+  }
   logout(){
     this.fbs.signout().then(() => {
       localStorage.clear()
@@ -28,12 +45,8 @@ export class NavigationComponent {
     })
   }
 
-  updateProfile(fullname: any){
-   let userData = localStorage.getItem('userCredential')
-    if(userData != null){
-        this.user_id = JSON.parse(userData).user.uid
-    }
-   this.fbs.updateProfile(fullname.value, this.user_id)
+  updateProfile(){
+   this.fbs.updateProfile(this.fullName, this.user_id)
   }
 
   open(myProfile: any){
