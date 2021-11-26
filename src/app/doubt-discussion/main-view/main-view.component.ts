@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FirebaseService } from './../../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
 import { Timestamp } from 'rxjs-compat';
+import Swal from 'sweetalert2';
 // import { AnyTxtRecord } from 'dns';
 
 @Component({
@@ -84,7 +85,7 @@ export class MainViewComponent implements OnInit {
     this.fbs.getUserName(this.uid).subscribe((res) => {
       let data: any = res.data();
       if(!data.displayName){
-        console.log('Please update your profile first!')
+        Swal.fire('Please update your profile first through the icon on top right corner')
         return;
       }
 
