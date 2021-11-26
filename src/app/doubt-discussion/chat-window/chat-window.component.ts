@@ -91,6 +91,7 @@ export class ChatWindowComponent implements OnInit {
 
        this.fbs.sendADoubt(data).then((res) => {
           Swal.fire('Replied successfully!')
+          this.getAllReplies();
           this.fbs.updateReplyCount(this.parentMessage.id, this.parentMessage.replies)
        }, (err) => {
           console.log(err);
@@ -120,7 +121,7 @@ export class ChatWindowComponent implements OnInit {
 
     getAllReplies(){
       this.fbs.getAllReplies(this.doubt_id).subscribe((res) => {
-        this.replies = res.docs
+        this.replies = res.docs;
         console.log(res)
       })
     }
@@ -180,7 +181,7 @@ export class ChatWindowComponent implements OnInit {
 
   open(content1:string) {
     this.parentMessage = this.doubt;
-    this.modalService.open(content1, {ariaLabelledBy: 'modal-basic-title'}).result.then((result) => {
+    this.modalService.open(content1, {ariaLabelledBy: 'reply-modal'}).result.then((result) => {
       this.closeResult = `Closed with: ${result}`;}, (reason) => {
         this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
       });
@@ -189,7 +190,7 @@ export class ChatWindowComponent implements OnInit {
   open1(content1: string, reply: any){
     this.parentMessage = reply.data();
     this.parentMessage["id"] = reply.id;
-    this.modalService.open(content1, {ariaLabelledBy: 'modal-basic-title'}).result.then((result) => {
+    this.modalService.open(content1, {ariaLabelledBy: 'reply-modal'}).result.then((result) => {
       this.closeResult = `Closed with: ${result}`;}, (reason) => {
         this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
       });

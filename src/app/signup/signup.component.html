@@ -1,61 +1,22 @@
-<!-- <form>
-  <div class="form-group">
-    <label for="first_name">First Name</label>
-    <input type="text" class="form-control" id="first_name" placeholder="First Name">
-  </div>
-  <div class="form-group">
-    <label for="last_name">Last Name</label>
-    <input type="text" class="form-control" id="last_name" placeholder="Last Name">
-  </div>
-  <div class="form-group">
-    <label for="exampleInputEmail1">Email address</label>
-    <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">
-  </div>
-  <div class="form-group">
-    <label for="college">College</label>
-    <select class="form-control" id="college" placeholder="College">
-      <option>College 1</option>
-      <option>College 2</option>
-      <option>College 3</option>
-      <option>College 4</option>
-    </select>
-  </div>
-  <div class="form-group">
-    <label for="user_type">Tell us if you are registering as a student or teacher</label>
-    <select class="form-control" id="user_type" placeholder="Select">
-      <option>Student</option>
-      <option>Professor</option>
-    </select>
-  </div>
-  <div class="form-group">
-    <label for="exampleInputPassword1">Password</label>
-    <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
-  </div>
-  <button type="submit" class="btn btn-primary">Sign up</button>
-</form> -->
 
 <div class="base">
   <div class="login-page">
     <div class="form">
       <div class="login">
         <div class="login-header">
-          <h3>Sign up</h3>
+          <p style="font-weight: 800 !important; font-size: 20px;">Sign up</p>
           <p>Please enter your details to signup.</p>
         </div>
       </div>
       <form [formGroup]="signup_form" class="login-form">
         <input type="email" placeholder="email" required formControlName="email">
-        <!-- <div *ngIf="signup_form.get('email').invalid">error</div> -->
         <input type="password" placeholder="password"  required formControlName="password">
-        <!-- <div *ngIf="signup_form.get('password').invalid">error</div> -->
         <input type="password" placeholder="re-enter your password" required formControlName="repassword">
-        <!-- <div *ngIf="signup_form.get('repassword').invalid">error</div> -->
         <select required formControlName="role">
           <option value=1>Teacher</option>
           <option value=0>Student</option>
         </select>
-        <!-- <div *ngIf="signup_form.get('role').invalid">error</div> -->
-        <button type="submit" [disabled]="signup_form.invalid" (click)= "signup()">Sign up</button>
+        <button type="submit" (click)= "signup()">Sign up</button>
         <p class="message">Already registered? <a [routerLink]= "['/login']">Login here</a></p>
       </form>
     </div>

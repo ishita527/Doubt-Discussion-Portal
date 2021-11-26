@@ -2,6 +2,7 @@
 import { FirebaseService } from './../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
+import Swal from 'sweetalert2';
 // import { stringify } from 'querystring';
 // import { visitLexicalEnvironment } from 'typescript';
 
@@ -29,13 +30,20 @@ export class SignupComponent implements OnInit {
 
 
   signup(){
+    if(this.signup_form.invalid){
+      Swal.fire('Fill the details properly!')
+      return;
+    }
+
+    if(this.signup_form.get('password').value != this.signup_form.get('repassword').value){
+      Swal.fire('Passwords dont match');
+      return;
+    }
    var data = {
      email: this.signup_form.get('email').value,
      password: this.signup_form.get('password').value
     //  role: role.value
    }
-
-   console.log(data);
 
    this.fbs.addUser(data).then((userCredential) => {
        let user = userCredential.user;
@@ -46,6 +54,9 @@ export class SignupComponent implements OnInit {
          console.log('error');
        })
       }
+    }, (err) => {
+      console.log();
+      Swal.fire(err.message)
     })
 
 }

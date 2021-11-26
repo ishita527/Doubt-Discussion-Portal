@@ -1,6 +1,7 @@
 import { ActivatedRoute } from '@angular/router';
 import { FirebaseService } from './../../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-post-a-doubt',
@@ -55,9 +56,9 @@ export class PostADoubtComponent implements OnInit {
       uid: this.user_id,
     }
     this.fbs.sendADoubt(data).then((res) => {
-       console.log(res)
+       Swal.fire('Doubt Posted');
     }, (err) => {
-      console.log(err)
+        Swal.fire('Couldnt post a doubt')
     })
   }
 

@@ -92,7 +92,7 @@ export class FirebaseService {
    }
 
    getAllReplies(parent_id: string){
-       return this.firestore.collection('doubts', ref => ref.where('parent_id', '==', parent_id).orderBy('time', 'desc')).get()
+       return this.firestore.collection('doubts', ref => ref.where('parent_id', '==', parent_id).orderBy('time', 'desc')).get();
    }
 
    getUserName(uid: string){

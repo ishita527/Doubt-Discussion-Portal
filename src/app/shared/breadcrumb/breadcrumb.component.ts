@@ -56,15 +56,6 @@ export class BreadcrumbComponent implements OnInit {
    this.userData = localStorage.getItem('userCredential')
    if(this.userData != null){
        this.user_id = JSON.parse(this.userData).user.uid
-      //  this.fbs.getRole(this.user_id).subscribe((res) =>{
-      //     //  let fields = res._document.data.value.mapValue.fields
-      //     let fields = res.docs
-      //     // if(fields != undefined)
-      //           // this.role = fields;
-      //  }, (err) => {
-      //     console.log(err)
-      //  })
-
       this.fbs.getRole(this.user_id).get().subscribe((res) => {
           let data: any = res.data()
           this.role = data?.role;
