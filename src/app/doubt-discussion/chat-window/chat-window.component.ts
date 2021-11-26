@@ -71,6 +71,13 @@ export class ChatWindowComponent implements OnInit {
 
 
   sendReply(){
+    this.fbs.getUserName(this.user_id).subscribe((res) => {
+      let data: any = res.data();
+      if(!data.displayName){
+        Swal.fire('Please update your profile first through the icon on top right corner')
+        return;
+      }})
+
     if(this.reply == ''){
       Swal.fire('Blank reply');
       return;
