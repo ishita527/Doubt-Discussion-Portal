@@ -150,8 +150,6 @@ export class ChatWindowComponent implements OnInit {
   }
 
   upvote(doubt: any, id: any){
-    // console.log('upvote clicked')
-    // console.log(doubt.upvotes.length)
    console.log(doubt)
    let l = doubt.upvotes?.length ?  doubt.upvotes?.length : 0;
    if(l == 0){
@@ -175,13 +173,12 @@ export class ChatWindowComponent implements OnInit {
       // console.log(data);
 
     this.fbs.upvote(id, data).then((res) => {
-      console.log(res);
       Swal.fire('Upvoted!');
+      this.getAllReplies();
     }, (err) => console.log(err))
    }
 
    else{
-    //  this.showDanger(danger)
     Swal.fire('Already upvoted once!');
    }
   }

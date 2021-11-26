@@ -1,3 +1,4 @@
+import { FaqComponent } from './faq/faq.component';
 import { SignupComponent } from './signup/signup.component';
 import { LoginComponent } from './login/login.component';
 import { NgModule } from '@angular/core';
@@ -38,6 +39,11 @@ export const Approutes: Routes = [
   {
     path: 'signup',
     component: SignupComponent
+  },
+
+  {
+    path: 'faq',
+    component: FaqComponent
   },
 
   {

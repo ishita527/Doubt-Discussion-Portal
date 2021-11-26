@@ -37,6 +37,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AngularFireAnalyticsModule } from '@angular/fire/compat/analytics';
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { AngularFireModule } from '@angular/fire/compat';
+import { FaqComponent } from './faq/faq.component';
 
 
 
@@ -57,6 +58,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     BreadcrumbComponent,
     LoginComponent,
     SignupComponent,
+    FaqComponent,
   ],
   imports: [
     CommonModule,
