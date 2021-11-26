@@ -46,6 +46,7 @@ export class SignupComponent implements OnInit {
    }
 
    this.fbs.addUser(data).then((userCredential) => {
+       Swal.fire('Successfully signed up! Go to login page to login');
        let user = userCredential.user;
        if(user != null){
        this.fbs.addUserRole(user.uid, this.signup_form.get('role').value).then(() =>{
