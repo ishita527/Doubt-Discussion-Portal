@@ -31,7 +31,7 @@ export class SignupComponent implements OnInit {
 
   signup(){
     if(this.signup_form.invalid){
-      Swal.fire('Fill the details properly!')
+      Swal.fire('Details missing/incorrect')
       return;
     }
 
