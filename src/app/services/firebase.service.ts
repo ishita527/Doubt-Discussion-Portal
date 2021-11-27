@@ -136,5 +136,11 @@ export class FirebaseService {
      }
      return this.firestore.collection('doubts').doc(doubt_id).update(data)
    }
+
+   filterDoubtsByUpvotes(class_id: any){
+    return this.firestore.collection('doubts', ref =>
+    ref.where('indentation_level', '==', 0).where('class_id', '==', class_id).orderBy('upvotes.length', 'desc')
+  ).get()
+   }
   }
 

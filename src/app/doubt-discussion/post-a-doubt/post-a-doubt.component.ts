@@ -54,6 +54,7 @@ export class PostADoubtComponent implements OnInit {
       closed: false,
       indentation_level: 0,
       uid: this.user_id,
+      user_name: this.fullName
     }
     this.fbs.sendADoubt(data).then((res) => {
        Swal.fire('Doubt Posted');

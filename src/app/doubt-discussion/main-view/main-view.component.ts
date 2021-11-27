@@ -2,9 +2,10 @@ import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FirebaseService } from './../../services/firebase.service';
 import { Component, OnInit } from '@angular/core';
-import { Timestamp } from 'rxjs-compat';
 import Swal from 'sweetalert2';
-// import { AnyTxtRecord } from 'dns';
+import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
+
+
 
 @Component({
   selector: 'app-main-view',
@@ -17,6 +18,8 @@ export class MainViewComponent implements OnInit {
   class_id: string | null = '';
   doubts: any = []
   uid: any = '';
+  filter_by_time = true;
+  filterText = 'Time'
 
   ngOnInit(): void {
     this.class_id = this.route.snapshot.paramMap.get('class_id');
@@ -27,52 +30,15 @@ export class MainViewComponent implements OnInit {
 
   }
 
-  send(content: any){
-
-    var data = {
-      class_id: this.class_id,
-      content: content.value,
-      time: new Date(),
-      closed: false,
-      indentation_level: 0,
-      uid: this.uid,
-    }
-    this.fbs.sendADoubt(data).then((res) => {
-       console.log(res)
-    }, (err) => {
-      console.log(err)
-    })
-
-  }
-
-  reply(content: any, grandparent_id: string, indentation_level: number){
-       var data = {
-         class_id: this.class_id,
-         content: content.value,
-         time: new Date(),
-         indentation_level: indentation_level + 1,
-         grandparent_id: grandparent_id
-       }
-
-       this.fbs.sendADoubt(data).then((res) => {
-          console.log(res)
-       }, (err) => {
-          console.log(err);
-       })
-  }
-
-
   getAllDoubts(){
      this.fbs.getAllDoubts(this.class_id).subscribe((res) => {
         this.doubts = res.docs
-        console.log(res.docs)
      }, (err) => {
        console.log(err);
      })
   }
 
   changeTimeFormat(time: any){
-    //console.log(time)
     return (new Date(time.seconds * 1000)).toString().substring(4,15)
   }
 
@@ -95,4 +61,24 @@ export class MainViewComponent implements OnInit {
     })
 
   }
+
+  filter(){
+    if(this.filter_by_time){
+        this.doubts.sort((a : any, b: any) => {
+         return (b.data().upvotes?.length || 0)  - (a.data().upvotes?.length || 0);
+        })
+
+        // console.log(this.doubts.data())
+        this.filter_by_time = false;
+        this.filterText = 'Upvotes'
+        // Swal.fire('Doubts filtered with count of upvotes in descending order')
+    }
+
+    else{
+      this.getAllDoubts();
+      this.filter_by_time = true;
+      this.filterText = 'Time';
+      // Swal.fire('Doubts filtered with time ')
+    }
+}
 }

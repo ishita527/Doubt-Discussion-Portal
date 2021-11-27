@@ -1,4 +1,4 @@
-import { Title } from '@angular/platform-browser';
+
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FirebaseService } from './../../services/firebase.service';
@@ -111,12 +111,12 @@ export class ChatWindowComponent implements OnInit {
           let data: any = res.data()
           //populating the fields
           this.doubt.content = data.content ? data.content : '',
-          this.doubt.user_name = data.username ? data.username : 'Anonymous',
+          this.doubt.user_name = data.user_name ? data.user_name : 'Anonymous',
           this.doubt.upvotes = data.upvotes? data.upvotes : []
           this.doubt.title =  data.title? data.title: 'No title'
           this.doubt.time = data.time ? data.time: ''
           this.doubt.replies = data.replies? data.replies : 0
-          this.doubt.closed = data.closed ? data.closed: true,
+          this.doubt.closed = data.closed ? data.closed: false,
           this.doubt.indentation_level = data.indentation_level ? data.indentation_level : 0,
           this.doubt.uid =  data.uid ? data.uid : '',
           this.doubt.grandparent_id = data.grandparent_id ? data.grandparent_id : '',
