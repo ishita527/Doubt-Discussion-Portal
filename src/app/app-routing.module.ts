@@ -19,11 +19,6 @@ export const Approutes: Routes = [
         canActivate: [AuthService]
       },
       {
-        path: 'component',
-        loadChildren: () => import('./component/component.module').then(m => m.ComponentsModule),
-        canActivate: [AuthService]
-      },
-      {
         path: 'class',
         loadChildren: () => import('./doubt-discussion/doubt-discussion.module').then(m => m.DoubtDiscussionModule),
         canActivate: [AuthService]
