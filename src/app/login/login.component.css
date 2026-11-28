@@ -82,3 +82,29 @@ margin-bottom: 26px;
   -moz-osx-font-smoothing: grayscale;
   height: 837px;
 }
+
+.form .demo {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e0e0e0;
+}
+.form .demo-title {
+  margin: 0 0 10px;
+  color: #555555;
+  font-size: 13px;
+}
+.form .demo-buttons {
+  display: flex;
+  gap: 10px;
+}
+.form .demo-buttons button {
+  padding: 10px;
+  font-size: 12px;
+  background-color: #4CAF50;
+}
+.form .demo-creds {
+  margin: 8px 0 0;
+  color: #888888;
+  font-size: 12px;
+  word-break: break-all;
+}

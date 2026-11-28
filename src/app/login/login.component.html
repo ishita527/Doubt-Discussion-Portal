@@ -50,6 +50,15 @@
       <button (click)="login(email, password)">login</button>
       <p class="message">Not registered? <a [routerLink]="['/signup']">Create an account</a></p>
     </form>
+    <div class="demo">
+      <p class="demo-title">Just looking around? Use a demo account:</p>
+      <div class="demo-buttons">
+        <button type="button" (click)="demoLogin('student', email, password)">Student demo</button>
+        <button type="button" (click)="demoLogin('teacher', email, password)">Teacher demo</button>
+      </div>
+      <p class="demo-creds">Student: {{ demoAccounts.student.email }} / {{ demoAccounts.student.password }}</p>
+      <p class="demo-creds">Teacher: {{ demoAccounts.teacher.email }} / {{ demoAccounts.teacher.password }}</p>
+    </div>
   </div>
 </div>
 </div>

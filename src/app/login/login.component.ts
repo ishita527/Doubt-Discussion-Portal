@@ -11,9 +11,20 @@ import { Router } from '@angular/router';
 })
 export class LoginComponent implements OnInit {
 
+  demoAccounts = {
+    student: { email: 'student.demo@doubtportal.app', password: 'demo1234' },
+    teacher: { email: 'teacher.demo@doubtportal.app', password: 'demo1234' },
+  };
+
   constructor(private fbs: FirebaseService, private router: Router ) {}
 
   ngOnInit(): void {
+  }
+
+  demoLogin(role: 'student' | 'teacher', email: any, password: any) {
+    email.value = this.demoAccounts[role].email;
+    password.value = this.demoAccounts[role].password;
+    this.login(email, password);
   }
 
   login(email: any, password: any){
